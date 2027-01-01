@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 module.exports = {
   name: 'Delete Webhook',
   section: 'Webhook Control',

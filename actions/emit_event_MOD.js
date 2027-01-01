@@ -1,4 +1,3 @@
-/* eslint-disable no-empty */
 module.exports = {
   name: 'Emit Event',
   section: 'Bot Client Control',

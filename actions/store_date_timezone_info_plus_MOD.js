@@ -31,8 +31,8 @@ module.exports = {
       data.modeStorage === '0'
         ? `"${info[data.info]}"`
         : data.buildInput === ''
-        ? '"Not Configured"'
-        : `"${data.buildInput}"`
+          ? '"Not Configured"'
+          : `"${data.buildInput}"`
     } of a date ~ ${storage[data.storage]}`;
   },
 

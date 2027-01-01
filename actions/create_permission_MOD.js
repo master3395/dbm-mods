@@ -1,5 +1,3 @@
-/* eslint-disable no-unused-vars */
-
 module.exports = {
   name: 'Create Permissions',
   section: 'Permission Control',

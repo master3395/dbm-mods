@@ -105,7 +105,6 @@ module.exports = {
         const CleverBotIO = Mods.require('cleverbot.io');
         const CLEVERBOT = new CleverBotIO(ioAPIuser, ioAPIkey);
 
-        // eslint-disable-next-line no-unused-vars
         CLEVERBOT.create((err, session) => {
           if (err) return console.log(`ERROR with cleverbot.io: ${err}`);
           CLEVERBOT.ask(Input, (err, response) => {

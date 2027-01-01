@@ -530,7 +530,6 @@ module.exports = {
       const correct = filter(dataType);
       if (correct !== undefined) {
         if (correct.innerHTML !== 'Embed Object') {
-          // eslint-disable-next-line no-undef
           alert(
             `Please select an Embed Object to edit. You've selected a ${correct.innerHTML}; This won't edit your message directly, you'll have to later select 'Edit Message' and use the same embed as here in Source Embed`,
           );

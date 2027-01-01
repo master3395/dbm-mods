@@ -34,8 +34,8 @@ module.exports = {
         componentType === 'textInput'
           ? 'Text From Input'
           : componentType === 'selectMenu'
-          ? 'Option From Select'
-          : 'Modal Component';
+            ? 'Option From Select'
+            : 'Modal Component';
 
       result.push(name, desc);
     }

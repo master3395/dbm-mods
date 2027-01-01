@@ -125,9 +125,12 @@ module.exports = {
 
       if (!user) {
         global.rateLimitStore.set(rateLimitKey, attempts + 1);
-        setTimeout(() => {
-          global.rateLimitStore.delete(rateLimitKey);
-        }, 15 * 60 * 1000); // 15 minutes
+        setTimeout(
+          () => {
+            global.rateLimitStore.delete(rateLimitKey);
+          },
+          15 * 60 * 1000,
+        ); // 15 minutes
 
         res.status(401).json({
           success: false,
