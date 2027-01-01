@@ -595,8 +595,8 @@ module.exports = {
         typeof marked === 'function'
           ? marked
           : marked && typeof marked.parse === 'function'
-          ? marked.parse.bind(marked)
-          : null;
+            ? marked.parse.bind(marked)
+            : null;
       const rawHtml = markedParser ? markedParser(source) : source;
       return sanitizeHtml(rawHtml, {
         allowedTags: [
@@ -1137,12 +1137,9 @@ module.exports = {
                       // If route handler didn't set giveawaySystemAvailable, check it here as fallback
                       if (typeof renderData.giveawaySystemAvailable === 'undefined') {
                         try {
-                          const giveawayUtils = require(require('path').join(
-                            __dirname,
-                            'dashboard_EXT',
-                            'tools',
-                            'giveaway_utils',
-                          ));
+                          const giveawayUtils = require(
+                            require('path').join(__dirname, 'dashboard_EXT', 'tools', 'giveaway_utils'),
+                          );
                           renderData.giveawaySystemAvailable = giveawayUtils.isGiveawaySystemAvailable();
                         } catch (error) {
                           renderData.giveawaySystemAvailable = false;
@@ -1195,12 +1192,9 @@ module.exports = {
                       // If route handler didn't set giveawaySystemAvailable, check it here as fallback
                       if (typeof renderData.giveawaySystemAvailable === 'undefined') {
                         try {
-                          const giveawayUtils = require(require('path').join(
-                            __dirname,
-                            'dashboard_EXT',
-                            'tools',
-                            'giveaway_utils',
-                          ));
+                          const giveawayUtils = require(
+                            require('path').join(__dirname, 'dashboard_EXT', 'tools', 'giveaway_utils'),
+                          );
                           renderData.giveawaySystemAvailable = giveawayUtils.isGiveawaySystemAvailable();
                         } catch (error) {
                           renderData.giveawaySystemAvailable = false;
@@ -1239,11 +1233,9 @@ module.exports = {
       require('fs')
         .readdirSync(Dashboard.Actions.extensionLocation)
         .forEach((dir) => {
-          const extensionData = require(require('path').join(
-            Dashboard.Actions.extensionLocation,
-            dir,
-            '__resource.json',
-          ));
+          const extensionData = require(
+            require('path').join(Dashboard.Actions.extensionLocation, dir, '__resource.json'),
+          );
           Dashboard.Actions.extensions.set(dir, extensionData);
 
           if (extensionData.cssFiles) {
@@ -1730,8 +1722,8 @@ module.exports = {
       const protocol = forwardedProto
         ? forwardedProto.split(',')[0].trim().toLowerCase()
         : req.secure
-        ? 'https'
-        : req.protocol || 'http';
+          ? 'https'
+          : req.protocol || 'http';
       const hostHeader = forwardedHost || req.headers.host || 'localhost';
       return `${protocol}://${hostHeader}`;
     };
@@ -2335,8 +2327,8 @@ module.exports = {
             typeof req.query.siteUpdated === 'string'
               ? req.query.siteUpdated
               : typeof req.query.updated === 'string'
-              ? req.query.updated
-              : null;
+                ? req.query.updated
+                : null;
           const alerts = {
             botUpdated: botUpdatedParam,
             siteUpdated: siteUpdatedParam,

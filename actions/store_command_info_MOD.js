@@ -113,17 +113,20 @@ module.exports = {
             `$..[?(@.name=="${this.evalMessage(data.valueToSearch, cache)}")]`,
           )
         : parseInt(data.searchCommandBy, 10) === 1
-        ? jp.query(this.getDBM().Files.data.commands, `$..[?(@._id=="${this.evalMessage(data.valueToSearch, cache)}")]`)
-        : jp.query(
-            this.getDBM().Files.data.commands,
-            `$..[?(@.name=="${
-              interaction.commandName ??
-              msg.content
-                .slice(this.getDBM().Files.data.settings.tag.length || cache.server.tag.length)
-                .split(/ +/)
-                .shift()
-            }")]`,
-          );
+          ? jp.query(
+              this.getDBM().Files.data.commands,
+              `$..[?(@._id=="${this.evalMessage(data.valueToSearch, cache)}")]`,
+            )
+          : jp.query(
+              this.getDBM().Files.data.commands,
+              `$..[?(@.name=="${
+                interaction.commandName ??
+                msg.content
+                  .slice(this.getDBM().Files.data.settings.tag.length || cache.server.tag.length)
+                  .split(/ +/)
+                  .shift()
+              }")]`,
+            );
     let result;
     switch (parseInt(data.info, 10)) {
       case 0:

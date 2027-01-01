@@ -2743,9 +2743,12 @@ export class Actions {
 
     // clear up interaction after a while
     require('node:timers')
-      .setTimeout(() => {
-        this.clearAllTemporaryInteractions(interactionId);
-      }, 60 * 60 * 1000)
+      .setTimeout(
+        () => {
+          this.clearAllTemporaryInteractions(interactionId);
+        },
+        60 * 60 * 1000,
+      )
       .unref();
   }
 

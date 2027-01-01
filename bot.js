@@ -1317,9 +1317,9 @@ Bot.checkRegExps = function (msg) {
 
 Bot.onInteraction = function (interaction) {
   // v14 uses isChatInputCommand, v13 uses isCommand (v14 also supports isCommand for compatibility)
-  const isCommand = isV14 ? interaction.isChatInputCommand?.() ?? interaction.isCommand?.() : interaction.isCommand();
+  const isCommand = isV14 ? (interaction.isChatInputCommand?.() ?? interaction.isCommand?.()) : interaction.isCommand();
   const isContextMenu = isV14
-    ? interaction.isContextMenuCommand?.() ?? interaction.isContextMenu?.()
+    ? (interaction.isContextMenuCommand?.() ?? interaction.isContextMenu?.())
     : interaction.isContextMenu();
 
   if (isCommand) {
@@ -1345,7 +1345,7 @@ Bot.onInteraction = function (interaction) {
       } else {
         // v14 uses isStringSelectMenu, v13 uses isSelectMenu (v14 also supports isSelectMenu for compatibility)
         const isSelect = isV14
-          ? interaction.isStringSelectMenu?.() ?? interaction.isSelectMenu?.()
+          ? (interaction.isStringSelectMenu?.() ?? interaction.isSelectMenu?.())
           : interaction.isSelectMenu();
         if (isSelect) {
           this.onSelectMenuInteraction(interaction);
@@ -1376,10 +1376,10 @@ Bot.onSlashCommandInteraction = function (interaction) {
 Bot.onContextMenuInteraction = function (interaction) {
   // v14 uses isUserContextMenuCommand, v13 uses isUserContextMenu (v14 also supports isUserContextMenu for compatibility)
   const isUserMenu = isV14
-    ? interaction.isUserContextMenuCommand?.() ?? interaction.isUserContextMenu?.()
+    ? (interaction.isUserContextMenuCommand?.() ?? interaction.isUserContextMenu?.())
     : interaction.isUserContextMenu();
   const isMessageMenu = isV14
-    ? interaction.isMessageContextMenuCommand?.() ?? interaction.isMessageContextMenu?.()
+    ? (interaction.isMessageContextMenuCommand?.() ?? interaction.isMessageContextMenu?.())
     : interaction.isMessageContextMenu();
 
   if (isUserMenu) {
@@ -1660,7 +1660,7 @@ Actions.eval = function (content, cache, logError = true) {
   const client = DBM.Bot.bot;
   const bot = DBM.Bot.bot;
   // v14: server.me is deprecated, use server.members.me instead
-  const me = isV14 ? server?.members?.me ?? null : server?.me ?? null;
+  const me = isV14 ? (server?.members?.me ?? null) : (server?.me ?? null);
   let user = '',
     member = '',
     channel = '',
@@ -2959,9 +2959,12 @@ Actions.registerModalSubmitResponses = function (interactionId, callback) {
 
   // clear up interaction after a while
   require('node:timers')
-    .setTimeout(() => {
-      this.clearAllTemporaryInteractions(interactionId);
-    }, 60 * 60 * 1000)
+    .setTimeout(
+      () => {
+        this.clearAllTemporaryInteractions(interactionId);
+      },
+      60 * 60 * 1000,
+    )
     .unref();
 };
 
@@ -3177,8 +3180,8 @@ try {
     jimpMod && jimpMod.Jimp && typeof jimpMod.Jimp.read === 'function'
       ? jimpMod.Jimp
       : jimpMod && typeof jimpMod.read === 'function'
-      ? jimpMod
-      : null;
+        ? jimpMod
+        : null;
 } catch {}
 
 Images.getImage = function (url) {

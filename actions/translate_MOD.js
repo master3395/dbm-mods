@@ -1,4 +1,3 @@
-/* eslint-disable no-empty */
 module.exports = {
   name: 'Translate',
   section: 'Other Stuff',

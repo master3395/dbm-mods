@@ -68,7 +68,7 @@ module.exports = {
 
     const id = channel.id;
     fileData[id] ??= {};
-    const result = fileData[id][dataName] !== undefined ? fileData[id][dataName] : defVal ?? 0;
+    const result = fileData[id][dataName] !== undefined ? fileData[id][dataName] : (defVal ?? 0);
 
     const storage = parseInt(data.storage, 10);
     const varName2 = this.evalMessage(data.varName2, cache);

@@ -200,7 +200,6 @@ module.exports = {
 
     if (Mods.checkURL(url)) {
       try {
-        // eslint-disable-next-line no-inner-declarations
         function storeData(error, res, jsonData) {
           const statusCode = res ? res.statusCode : 200;
           let errorJson;
@@ -235,14 +234,12 @@ module.exports = {
               if (debugMode) {
                 console.error(`WebAPI: Error: ${errorJson} NO JSON data returned. Check the URL: ${url}`);
               }
-              // eslint-disable-next-line no-eq-null
             } else if (outData.success != null) {
               errorJson = JSON.stringify({ error, statusCode, success: false });
               Actions.storeValue(errorJson, storage, varName, cache);
               if (debugMode) {
                 console.log(`WebAPI: Error Invalid JSON, is the Path and/or URL set correctly? [${path}]`);
               }
-              // eslint-disable-next-line no-eq-null
             } else if (outValue.success != null || !outValue) {
               errorJson = JSON.stringify({ error, statusCode, success: false });
               Actions.storeValue(errorJson, storage, varName, cache);

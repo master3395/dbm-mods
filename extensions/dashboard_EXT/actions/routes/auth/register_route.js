@@ -152,9 +152,12 @@ module.exports = {
       const clientIP = req.ip || req.connection.remoteAddress;
       const rateLimitKey = `register_attempts_${clientIP}`;
       global.rateLimitStore.set(rateLimitKey, (global.rateLimitStore.get(rateLimitKey) || 0) + 1);
-      setTimeout(() => {
-        global.rateLimitStore.delete(rateLimitKey);
-      }, 15 * 60 * 1000); // 15 minutes
+      setTimeout(
+        () => {
+          global.rateLimitStore.delete(rateLimitKey);
+        },
+        15 * 60 * 1000,
+      ); // 15 minutes
 
       res.status(400).json({
         success: false,

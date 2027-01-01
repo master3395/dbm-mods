@@ -75,7 +75,6 @@ module.exports = {
 </div>`;
   },
 
-  /* eslint-disable */
   init() {
     const { document } = this;
     const methodSelect = document.getElementById('method');
@@ -298,4 +297,3 @@ module.exports = {
 
   mod() {},
 };
-/* eslint-enable */

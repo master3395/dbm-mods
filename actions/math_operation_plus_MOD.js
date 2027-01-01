@@ -159,7 +159,7 @@ module.exports = {
         if (FN < 0) {
           result = undefined;
         }
-        for (let i = FN; --i; ) {
+        for (let i = FN; --i;) {
           FN *= i;
         }
         result = FN;

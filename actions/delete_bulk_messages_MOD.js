@@ -1,6 +1,3 @@
-/* eslint-disable no-unused-vars */
-/* eslint-disable no-empty */
-
 module.exports = {
   name: 'Delete Bulk Messages MOD',
   displayName: 'Delete Bulk Messages',

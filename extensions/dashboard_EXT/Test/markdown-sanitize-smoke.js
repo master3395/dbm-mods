@@ -16,8 +16,8 @@ function run() {
     typeof marked === 'function'
       ? marked
       : marked && typeof marked.parse === 'function'
-      ? marked.parse.bind(marked)
-      : null;
+        ? marked.parse.bind(marked)
+        : null;
 
   assert.ok(markedParser, 'marked parser must load from CommonJS');
 

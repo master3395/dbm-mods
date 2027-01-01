@@ -105,8 +105,8 @@ module.exports = {
       result += `
         <div style="${i === 4 ? 'width: 100%' : 'width: 50%'}; float: left">
           <input type="checkbox" id="${partial}" name="${partial}" value="${partial}" ${
-        data.partials.includes(partial) ? 'checked' : ''
-      }>
+            data.partials.includes(partial) ? 'checked' : ''
+          }>
           <label for="${partial}">${partialNames[i]}</label>
         </div>
         ${i % 2 === 1 ? `<div style="height: 24px;"><br></div>` : ''}
