@@ -5,14 +5,10 @@ on:
   push:
     branches:
       - master
-    paths:
-      - actions
-      - events
-      - extensions
-      - sharder
-      - bot.js
-      - bot.ts
-      - types.ts
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   lint:
@@ -41,3 +37,42 @@ jobs:
 
       - name: Run Prettier
         run: npm run prettier:check
+
+  dashboard-ext:
+    name: dashboard_EXT install and audit (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # VPS bot Node is 22.12+; also cover 24 used by the site Unix user.
+        node-version: [22, 24]
+
+    defaults:
+      run:
+        working-directory: extensions/dashboard_EXT
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          cache: npm
+          cache-dependency-path: extensions/dashboard_EXT/package-lock.json
+          node-version: ${{ matrix.node-version }}
+
+      - name: Install dashboard_EXT lockfile
+        run: npm ci
+
+      - name: Confirm patched HTML parser chain
+        run: |
+          npm ls sanitize-html htmlparser2 domutils
+          node -e "const p=require('./node_modules/domutils/package.json'); const v=p.version.split('.').map(Number); if (v[0]<4 || (v[0]===4 && v[1]<1)) { console.error('domutils '+p.version+' is below patched 4.1.0'); process.exit(1);} console.log('domutils', p.version);"
+
+      - name: Smoke test sanitize-html from CommonJS
+        run: |
+          node Test/sanitize-html-smoke.js
+          node Test/markdown-sanitize-smoke.js
+
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
